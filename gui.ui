@@ -1,0 +1,553 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>740</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1280</width>
+    <height>740</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1280</width>
+    <height>740</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>AgNC EEM Draft</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget { background: #eff3f7; }
+QLabel { color: #192e43; }
+QLabel#label_folder, QLabel#label_scan_count, QLabel#label_map_scale,
+QLabel#label_overlay_note, QLabel#label_map_placeholder,
+QLabel#label_overlay_placeholder { color: #52697c; }
+QFrame#folder_bar, QFrame#scan_sidebar {
+    background: #ffffff; border: 1px solid #d5e0e8; border-radius: 10px;
+}
+QFrame#map_plot_container, QFrame#overlay_plot_container {
+    background: #f7fafc; border: 1px solid #d5e0e8; border-radius: 8px;
+}
+QListWidget#list_scans {
+    background: #f7fafc; color: #192e43; border: 1px solid #dbe4ec;
+    border-radius: 6px; padding: 4px;
+}
+QListWidget::item:selected { background: #d9eaf3; color: #173e54; }
+QTabWidget::pane { background: white; border: 1px solid #d5e0e8; border-radius: 8px; }
+QTabBar::tab {
+    background: #e3ebf2; color: #41596c; padding: 9px 16px;
+    margin-right: 4px; border-top-left-radius: 6px; border-top-right-radius: 6px;
+}
+QTabBar::tab:selected { background: #ffffff; color: #174f69; font-weight: bold; }
+QPushButton {
+    color: #24465b; background: #ffffff; border: 1px solid #b8cbd7;
+    border-radius: 6px; padding: 6px 12px; min-height: 22px;
+}
+QPushButton:hover { background: #eaf2f7; }
+QPushButton:focus { border: 2px solid #3d7f9c; }
+QPushButton#button_load_folder, QPushButton#button_plot_overlay {
+    background: #205e76; color: #ffffff; border-color: #205e76; font-weight: bold;
+}
+QPushButton#button_load_folder:hover, QPushButton#button_plot_overlay:hover {
+    background: #164a60;
+}</string>
+   </property>
+   <layout class="QVBoxLayout" name="main_layout" stretch="0,1">
+    <property name="leftMargin">
+     <number>20</number>
+    </property>
+    <property name="topMargin">
+     <number>18</number>
+    </property>
+    <property name="rightMargin">
+     <number>20</number>
+    </property>
+    <property name="bottomMargin">
+     <number>18</number>
+    </property>
+    <property name="spacing">
+     <number>14</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="folder_bar">
+      <layout class="QHBoxLayout" name="folder_layout">
+       <property name="leftMargin">
+        <number>12</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>12</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="button_load_folder">
+         <property name="text">
+          <string>Load Folder…</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_folder">
+         <property name="text">
+          <string>Choose a folder of TableHeaderData exports.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="folder_spacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint">
+          <size>
+           <width>20</width>
+           <height>1</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="workspace_layout" stretch="0,1">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <property name="spacing">
+       <number>14</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="scan_sidebar">
+        <property name="minimumSize">
+         <size>
+          <width>205</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>205</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="scan_layout">
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+         <property name="topMargin">
+          <number>12</number>
+         </property>
+         <property name="rightMargin">
+          <number>12</number>
+         </property>
+         <property name="bottomMargin">
+          <number>12</number>
+         </property>
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="label_scans">
+           <property name="text">
+            <string>Scans</string>
+           </property>
+           <property name="font">
+            <font>
+             <pointsize>13</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="list_scans">
+           <property name="accessibleName">
+            <string>Loaded EEM scans</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_scan_count">
+           <property name="text">
+            <string>0 scans loaded</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTabWidget" name="tabs_analysis">
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="maps_tab">
+         <attribute name="title">
+          <string>EEM Maps</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="maps_layout" stretch="1,0">
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="map_plot_container">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>250</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="map_plot_layout">
+             <property name="leftMargin">
+              <number>20</number>
+             </property>
+             <property name="topMargin">
+              <number>18</number>
+             </property>
+             <property name="rightMargin">
+              <number>20</number>
+             </property>
+             <property name="bottomMargin">
+              <number>18</number>
+             </property>
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_map_placeholder">
+               <property name="text">
+                <string>Select a scan to preview its EEM.</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="map_footer">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_map_scale">
+              <property name="text">
+               <string>Shared log scale 15–200 · Values above 200 shown in white</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="map_footer_spacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint">
+               <size>
+                <width>20</width>
+                <height>1</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="button_export_maps">
+              <property name="text">
+               <string>Export All Maps…</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="overlay_tab">
+         <attribute name="title">
+          <string>Spectrum Overlay</string>
+         </attribute>
+         <layout class="QVBoxLayout" name="overlay_layout" stretch="0,1,0">
+          <property name="leftMargin">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QGridLayout" name="overlay_controls">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="label_reference_scan">
+              <property name="text">
+               <string>Reference scan</string>
+              </property>
+              <property name="buddy">
+               <cstring>combo_reference_scan</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QComboBox" name="combo_reference_scan">
+              <property name="minimumSize">
+               <size>
+                <width>135</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="placeholderText">
+               <string>Select a scan</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLabel" name="label_comparison_scan">
+              <property name="text">
+               <string>Comparison scan</string>
+              </property>
+              <property name="buddy">
+               <cstring>combo_comparison_scan</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QComboBox" name="combo_comparison_scan">
+              <property name="minimumSize">
+               <size>
+                <width>135</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="placeholderText">
+               <string>Select a scan</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="2">
+             <widget class="QLabel" name="label_excitation">
+              <property name="text">
+               <string>Excitation (nm)</string>
+              </property>
+              <property name="buddy">
+               <cstring>spin_excitation</cstring>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="2">
+             <widget class="QSpinBox" name="spin_excitation">
+              <property name="minimumSize">
+               <size>
+                <width>100</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="maximum">
+               <number>2000</number>
+              </property>
+              <property name="value">
+               <number>540</number>
+              </property>
+              <property name="toolTip">
+               <string>Use a wavelength measured by both selected scans.</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="3">
+             <widget class="QPushButton" name="button_plot_overlay">
+              <property name="text">
+               <string>Plot Overlay</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QFrame" name="overlay_plot_container">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>250</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="overlay_plot_layout">
+             <property name="leftMargin">
+              <number>20</number>
+             </property>
+             <property name="topMargin">
+              <number>18</number>
+             </property>
+             <property name="rightMargin">
+              <number>20</number>
+             </property>
+             <property name="bottomMargin">
+              <number>18</number>
+             </property>
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label_overlay_placeholder">
+               <property name="text">
+                <string>Choose two scans and an excitation wavelength.</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="overlay_footer">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="label_overlay_note">
+              <property name="text">
+               <string>Spectra use raw intensities.</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="overlay_footer_spacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint">
+               <size>
+                <width>20</width>
+                <height>1</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="button_export_overlay">
+              <property name="text">
+               <string>Export Spectrum</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <tabstops>
+  <tabstop>button_load_folder</tabstop>
+  <tabstop>list_scans</tabstop>
+  <tabstop>tabs_analysis</tabstop>
+  <tabstop>button_export_maps</tabstop>
+  <tabstop>combo_reference_scan</tabstop>
+  <tabstop>combo_comparison_scan</tabstop>
+  <tabstop>spin_excitation</tabstop>
+  <tabstop>button_plot_overlay</tabstop>
+  <tabstop>button_export_overlay</tabstop>
+ </tabstops>
+ <resources />
+ <connections />
+</ui>
+
+# comment change
